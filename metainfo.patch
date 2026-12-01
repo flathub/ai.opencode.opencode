@@ -1,5 +1,5 @@
---- a/usr/share/metainfo/ai.opencode.desktop.metainfo.xml	2026-07-28 07:44:23.000000000 +0200
-+++ b/usr/share/metainfo/ai.opencode.desktop.metainfo.xml	2026-07-29 16:49:37.028095983 +0200
+--- a/usr/share/metainfo/ai.opencode.desktop.metainfo.xml
++++ b/usr/share/metainfo/ai.opencode.desktop.metainfo.xml
 @@ -1,6 +1,6 @@
  <?xml version="1.0" encoding="UTF-8"?>
  <component type="desktop-application">
@@ -8,8 +8,18 @@
  
    <metadata_license>CC0-1.0</metadata_license>
    <project_license>MIT</project_license>
-@@ -18,7 +18,7 @@
+@@ -16,9 +16,17 @@
+     <p>
+       OpenCode is an open source agent that helps you write and run code with any AI model.
      </p>
++    <p>
++      Agent shell commands run inside the sandbox. Agents can run your installed tools outside the sandbox
++      with <code>flatpak-spawn --host</code>. To prevent that, run:
++      <code>flatpak override --user --no-talk-name=org.freedesktop.Flatpak ai.opencode.opencode</code>
++    </p>
++    <p>
++      Or remove <code>org.freedesktop.Flatpak</code> from Session Bus in Flatseal or KDE System Settings.
++    </p>
    </description>
  
 -  <launchable type="desktop-id">ai.opencode.desktop.desktop</launchable>
@@ -17,7 +27,7 @@
  
    <content_rating type="oars-1.1" />
  
-@@ -31,4 +31,7 @@
+@@ -31,4 +39,7 @@
        <image>https://raw.githubusercontent.com/anomalyco/opencode/b75d4d1c5ec449585d515c756fc81f080a157a9a/packages/web/src/assets/lander/screenshot.png</image>
      </screenshot>
    </screenshots>
