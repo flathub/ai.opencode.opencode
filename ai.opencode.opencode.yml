@@ -69,15 +69,15 @@ modules:
     sources:
       - type: file
         only-arches: [x86_64]
-        url: https://opencode.ai/files/bin/2.5.1/opencode-desktop-linux-amd64.deb
-        sha256: 9c0b7bb8da25c628a7dec41779d242b0fc330a6577238e29d382eb636324d3f2
+        url: https://opencode.ai/files/bin/2.6.0/opencode-desktop-linux-amd64.deb
+        sha256: 853cd9b8e63ce29ebaaa344653b877a7edd828d7cd71672446659dc3b1b9f762
         x-checker-data:
           type: rotating-url
           url: https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-amd64.deb
       - type: file
         only-arches: [aarch64]
-        url: https://opencode.ai/files/bin/2.5.1/opencode-desktop-linux-arm64.deb
-        sha256: 280b17cafa959e11310a614dcf6c2eefd0e82c174fd0bebd212d22ec3d03076c
+        url: https://opencode.ai/files/bin/2.6.0/opencode-desktop-linux-arm64.deb
+        sha256: 77c6ba32aefe5b2086318638dd1dae8ec15ad69fe09c26603fe886a043889727
         x-checker-data:
           type: rotating-url
           url: https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-arm64.deb
