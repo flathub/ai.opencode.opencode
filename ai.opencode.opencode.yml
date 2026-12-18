@@ -58,13 +58,12 @@ modules:
     build-commands:
       - ar x opencode-desktop-linux*.deb
       - tar xf data.tar.xz
-      - patch -p1 < metainfo.patch
       - mv opt/* /app/main
       - rm /app/main/chrome-sandbox
       - mv usr/share/applications usr/share/icons /app/share
       - desktop-file-edit --set-key Exec --set-value "run.sh %U" /app/share/applications/ai.opencode.desktop.desktop
       - patch-electron-desktop-filename /app/main/resources/app.asar
-      - install -Dm644 usr/share/metainfo/ai.opencode.desktop.metainfo.xml /app/share/metainfo/ai.opencode.opencode.metainfo.xml
+      - install -Dm644 metainfo.xml /app/share/metainfo/ai.opencode.opencode.metainfo.xml
       - install -Dm755 -t /app/bin run.sh
     sources:
       - type: file
