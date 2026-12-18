@@ -82,5 +82,3 @@ modules:
           url: https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-arm64.deb
       - type: file
         path: run.sh
-      - type: file
-        path: metainfo.patch
