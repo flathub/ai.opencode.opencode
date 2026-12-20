@@ -59,7 +59,6 @@ modules:
       - ar x opencode-desktop-linux*.deb
       - tar xf data.tar.xz
       - mv opt/* /app/main
-      - rm /app/main/chrome-sandbox
       - mv usr/share/applications usr/share/icons /app/share
       - desktop-file-edit --set-key Exec --set-value "run.sh %U" /app/share/applications/ai.opencode.desktop.desktop
       - patch-electron-desktop-filename /app/main/resources/app.asar
