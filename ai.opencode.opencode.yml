@@ -40,8 +40,8 @@ modules:
       - NO_TCLTK=1
     sources:
       - type: archive
-        url: https://www.kernel.org/pub/software/scm/git/git-2.56.1.tar.gz
-        sha256: fd0c0495427dc9ac445fdced8e36bb5eb6f233a14da5db3c6dfd8dcfa7f85761
+        url: https://www.kernel.org/pub/software/scm/git/git-2.98.0.tar.gz
+        sha256: c11dc31fe699c007d646d1d109be63afceb6da1e0c33b71b6e0e7bab4b95bca7
         x-checker-data:
           type: anitya
           project-id: 5350
@@ -69,15 +69,15 @@ modules:
     sources:
       - type: file
         only-arches: [x86_64]
-        url: https://opencode.ai/files/bin/2.5.1/opencode-desktop-linux-amd64.deb
-        sha256: 9c0b7bb8da25c628a7dec41779d242b0fc330a6577238e29d382eb636324d3f2
+        url: https://opencode.ai/files/bin/2.6.6/opencode-desktop-linux-amd64.deb
+        sha256: be39967703c866ae75b9fe7cb30be967316b3bba93a506536f5f57f13e3fc98a
         x-checker-data:
           type: rotating-url
           url: https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-amd64.deb
       - type: file
         only-arches: [aarch64]
-        url: https://opencode.ai/files/bin/2.5.1/opencode-desktop-linux-arm64.deb
-        sha256: 280b17cafa959e11310a614dcf6c2eefd0e82c174fd0bebd212d22ec3d03076c
+        url: https://opencode.ai/files/bin/2.6.6/opencode-desktop-linux-arm64.deb
+        sha256: 5aa1540be3658a0d4a89bfd71e9469e214bfc18508b14b637e4bd4d47fe2c031
         x-checker-data:
           type: rotating-url
           url: https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-arm64.deb
