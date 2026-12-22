@@ -6,7 +6,7 @@ sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
 base: org.electronjs.Electron2.BaseApp
 base-version: '26.08'
-command: run.sh
+command: /app/bin/opencode
 rename-desktop-file: ai.opencode.desktop.desktop
 rename-icon: ai.opencode
 
@@ -22,7 +22,6 @@ finish-args:
   - --filesystem=/mnt
   - --filesystem=/run/media
   - --talk-name=org.freedesktop.Flatpak
-  - --env=ELECTRON_TRASH=gio
   - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
 
 modules:
@@ -60,10 +59,9 @@ modules:
       - tar xf data.tar.xz
       - mv opt/* /app/main
       - mv usr/share/applications usr/share/icons /app/share
-      - desktop-file-edit --set-key Exec --set-value "run.sh %U" /app/share/applications/ai.opencode.desktop.desktop
-      - patch-electron-desktop-filename /app/main/resources/app.asar
+      - desktop-file-edit --set-key Exec --set-value "/app/bin/opencode %U" /app/share/applications/ai.opencode.desktop.desktop
       - install -Dm644 metainfo.xml /app/share/metainfo/ai.opencode.opencode.metainfo.xml
-      - install -Dm755 -t /app/bin run.sh
+      - install -Dm755 -t /app/bin usr/bin/opencode
     sources:
       - type: file
         only-arches: [x86_64]
