@@ -6,7 +6,7 @@ sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
 base: org.electronjs.Electron2.BaseApp
 base-version: '26.08'
-command: /app/bin/opencode
+command: opencode
 rename-desktop-file: ai.opencode.desktop.desktop
 rename-icon: ai.opencode
 
