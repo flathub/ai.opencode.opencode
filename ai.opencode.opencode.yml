@@ -8,7 +8,7 @@ base: org.electronjs.Electron2.BaseApp
 base-version: '26.08'
 command: opencode
 rename-desktop-file: ai.opencode.desktop.desktop
-rename-icon: ai.opencode
+rename-icon: opencode
 
 finish-args:
   - --share=ipc
