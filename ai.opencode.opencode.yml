@@ -126,6 +126,9 @@ modules:
         url: https://github.com/anomalyco/opencode.git
         tag: v2.7.0
         commit: 0bca64a044e2313bc4120aabb9b7eef995dcee1c
+        x-checker-data:
+          type: github
+          repo: anomalyco/opencode
       - cargo-sources.json
       - type: file
         path: ai.opencode.opencode.metainfo.xml
