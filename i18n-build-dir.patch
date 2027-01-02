@@ -1,0 +1,11 @@
+--- a/packages/desktop/crates/opencode-i18n/build.rs
++++ b/packages/desktop/crates/opencode-i18n/build.rs
+@@ -76,7 +76,7 @@
+         println!("cargo:rustc-env=OPENCODE_I18N_DEV_DIR={dir}");
+     }
+ 
+-    let beside = match out.ancestors().nth(3) {
++    let beside = match out.ancestors().nth(4) {
+         Some(profile) => {
+             let dir = profile.join("i18n");
+             std::fs::create_dir_all(&dir)?;

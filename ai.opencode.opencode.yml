@@ -4,8 +4,7 @@ runtime-version: '26.08'
 sdk: org.freedesktop.Sdk
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
-base: org.electronjs.Electron2.BaseApp
-base-version: '26.08'
+  - org.freedesktop.Sdk.Extension.ziglang
 command: opencode
 rename-desktop-file: ai.opencode.desktop.desktop
 rename-icon: opencode
@@ -46,38 +45,94 @@ modules:
           project-id: 5350
           url-template: https://www.kernel.org/pub/software/scm/git/git-$version.tar.gz
 
-  - name: opencode
+  - name: ripgrep
     buildsystem: simple
     build-options:
-      # flatpak-builder's debuginfo phase runs eu-strip on every ELF file,
-      # which rewrites opencode-cli and drops Bun's appended payload: the
-      # result is a plain bun binary ("Script not found" for every command,
-      # bun's version for --version). Disable the phase for this module.
-      no-debuginfo: true
+      append-path: /usr/lib/sdk/rust-stable/bin
+      env:
+        CARGO_HOME: /run/build/ripgrep/cargo
     build-commands:
-      - ar x opencode-desktop-linux*.deb
-      - tar xf data.tar.xz
-      - mv opt/* /app/main
-      - mv usr/share/applications usr/share/icons /app/share
-      - desktop-file-edit --set-key Exec --set-value "/app/bin/opencode %U" /app/share/applications/ai.opencode.desktop.desktop
-      - install -Dm644 metainfo.xml /app/share/metainfo/ai.opencode.opencode.metainfo.xml
-      - install -Dm755 -t /app/bin usr/bin/opencode
+      - cargo build --release
+      - install -Dm755 -t /app/bin target/release/rg
     sources:
-      - type: file
+      - type: git
+        url: https://github.com/BurntSushi/ripgrep.git
+        tag: 16.0.0
+        commit: 669cb4c755db20b26c3af3d923c042ae224c7496
+      - ripgrep-sources.json
+
+  - name: opencode-cli
+    buildsystem: simple
+    build-options:
+      append-path: /run/build/opencode-cli/bun
+      no-debuginfo: true
+      env:
+        OPENCODE_CHANNEL: prod
+        OPENCODE_VERSION: 2.7.0
+    build-commands:
+      - bun install --cache-dir=bun-cache --ignore-scripts
+      - bun run --cwd packages/cli build -- --single --skip-install --skip-ripgrep --skip-web-ui
+      - install -Dm755 packages/cli/dist/cli-linux-*/bin/opencode /app/share/opencode/opencode-cli
+    sources:
+      - type: git
+        url: https://github.com/anomalyco/opencode.git
+        tag: v2.7.0
+        commit: 0bca64a044e2313bc4120aabb9b7eef995dcee1c
+      - bun-sources.json
+      - type: archive
         only-arches: [x86_64]
-        url: https://opencode.ai/files/bin/2.7.0/opencode-desktop-linux-amd64.deb
-        sha256: 91dabb70d54d4887b5c7f693d7dcdf5ecae32eb41dcb1ee5bc9e5fbbcd4bfc77
-        x-checker-data:
-          type: rotating-url
-          url: https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-amd64.deb
-      - type: file
+        url: https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-linux-x64.zip
+        sha256: bf8ccbfb2b0b80159e0f9a6d15c55317add8077534dbc6130a3edb52fccb395c
+        dest: bun
+      - type: archive
         only-arches: [aarch64]
-        url: https://opencode.ai/files/bin/2.7.0/opencode-desktop-linux-arm64.deb
-        sha256: 665905a35e84307d78c10a4394229742fde87798d0ad07b03d7063121d724573
+        url: https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-linux-aarch64.zip
+        sha256: baa6bb36f51d6e58561e02bbea825038a9df454f673d6d776e8bbf86f8c7850e
+        dest: bun
+
+  - name: libghostty-vt
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/ziglang
+    cleanup:
+      - '*'
+    build-commands:
+      - zig build -Demit-lib-vt=true -Demit-themes=false -Doptimize=ReleaseFast --prefix /app --system ghostty-zig-packages
+    sources:
+      - type: archive
+        url: https://tip.files.ghostty.org/83fb95624b0439ee660c2679b43b38c8b63769cd/libghostty-vt-source.tar.gz
+        sha256: ed57ae9b95581c88f2614e976c1d3f146c02d443a3c26139200eb9de6e645eb4
+      - ghostty-sources.json
+
+  - name: opencode-desktop
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/rust-stable/bin
+      env:
+        CARGO_HOME: /run/build/opencode-desktop/cargo
+        GHOSTTY_VT_LIB: /app/lib/libghostty-vt.a
+        OPENCODE_RUNE_BUILD_CHANNEL: stable
+        OPENCODE_RUNE_BUNDLE_CLI: '0'
+        OPENCODE_RUNE_SERVICE_FILE: service-prod.json
+        OPENCODE_RUNE_VERSION: 2.7.0
+    build-commands:
+      - cargo build --profile release-thin --manifest-path packages/desktop/Cargo.toml --config packages/desktop/.cargo/config.toml -p opencode-desktop
+      - bash packages/desktop/apps/desktop/scripts/package-linux.sh packages/desktop/target/release-thin/opencode-desktop raw
+      - cp -a raw/.package.*/root/usr/. /app/
+      - desktop-file-edit --set-key Exec --set-value "opencode %u" /app/share/applications/ai.opencode.desktop.desktop
+      - install -Dm644 -t /app/share/metainfo ai.opencode.opencode.metainfo.xml
+    sources:
+      - type: git
+        url: https://github.com/anomalyco/opencode.git
+        tag: v2.7.0
+        commit: 0bca64a044e2313bc4120aabb9b7eef995dcee1c
         x-checker-data:
-          type: rotating-url
-          url: https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-arm64.deb
+          type: github
+          repo: anomalyco/opencode
+      - cargo-sources.json
       - type: file
-        path: run.sh
-      - type: file
-        path: metainfo.xml
+        path: ai.opencode.opencode.metainfo.xml
+      - type: patch
+        paths:
+          - i18n-build-dir.patch
+          - package-linux.patch

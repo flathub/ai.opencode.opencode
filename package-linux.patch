@@ -1,0 +1,19 @@
+--- a/packages/desktop/apps/desktop/scripts/package-linux.sh
++++ b/packages/desktop/apps/desktop/scripts/package-linux.sh
+@@ -57,7 +57,7 @@
+ esac
+ stem="$out/OpenCode-Rune-$version-linux-$arch"
+ work=$(mktemp -d "$out/.package.XXXXXXXX")
+-trap 'rm -rf "$work"' EXIT
++trap - EXIT
+ script_dir=$(cd "$(dirname "$0")" && pwd)
+ repo_root=$(realpath "$script_dir/../../..")
+ root=$work/root
+@@ -285,6 +285,7 @@
+     compat_rpm_files="$relaunch_rpm_files"
+   fi
+ fi
++exit 0
+ # Normalize directory modes under $root/usr so a restrictive umask (e.g. 0077) cannot leak 0700 dirs.
+ find "$root/usr" -type d -exec chmod 0755 {} +
+ 
